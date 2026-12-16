@@ -1,11 +1,11 @@
-from flask import Flask
+from flask import Flask, render_template
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder=".")
 
 
 @app.route("/")
 def home():
-    return "Server is running Lal Singh!"
+    return render_template("index.html")
 
 
 if __name__ == "__main__":
