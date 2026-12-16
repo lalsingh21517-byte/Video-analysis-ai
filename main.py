@@ -5,7 +5,7 @@ app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return "Server is running!"
+    return "Server is running Lal Singh!"
 
 
 if __name__ == "__main__":
