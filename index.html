@@ -182,11 +182,36 @@ function draw() {
   ctx.ellipse(ball.x, groundY + 4, ball.r * shadowScale, 5 * scale * shadowScale, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // ball
+  // ball (Earth)
   const bg = ctx.createRadialGradient(ball.x - ball.r / 3, ball.y - ball.r / 3, ball.r / 6, ball.x, ball.y, ball.r);
-  bg.addColorStop(0, '#fff176');
-  bg.addColorStop(1, '#ff9800');
+  bg.addColorStop(0, '#4fc3f7');
+  bg.addColorStop(1, '#0d47a1');
   ctx.fillStyle = bg;
+  ctx.beginPath();
+  ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+  ctx.fill();
+
+  // continents, rotating with the ball
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+  ctx.clip();
+  ctx.translate(ball.x, ball.y);
+  ctx.rotate((typeof score === 'number' ? score : 0) * 0.08 + ball.y * 0.01);
+  ctx.fillStyle = '#43a047';
+  const land = [[-0.45, -0.35, 0.38, 0.28], [0.25, 0.1, 0.32, 0.4], [-0.2, 0.45, 0.26, 0.18], [0.1, -0.6, 0.22, 0.14]];
+  land.forEach(function (c) {
+    ctx.beginPath();
+    ctx.ellipse(c[0] * ball.r, c[1] * ball.r, c[2] * ball.r, c[3] * ball.r, 0.5, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.restore();
+
+  // soft light on top for a round look
+  const shine = ctx.createRadialGradient(ball.x - ball.r / 3, ball.y - ball.r / 3, 1, ball.x - ball.r / 3, ball.y - ball.r / 3, ball.r);
+  shine.addColorStop(0, 'rgba(255,255,255,0.45)');
+  shine.addColorStop(0.5, 'rgba(255,255,255,0)');
+  ctx.fillStyle = shine;
   ctx.beginPath();
   ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
   ctx.fill();
