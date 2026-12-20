@@ -8,6 +8,11 @@ def home():
     return send_from_directory(".", "index.html")
 
 
+@app.route("/health")
+def health():
+    return "OK", 200
+
+
 @app.route("/games/ball/")
 def ball_game():
     return send_from_directory("games/ball", "index.html")
