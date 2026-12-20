@@ -1,4 +1,4 @@
-from flask import Flask, send_from_directory
+from flask import Flask, jsonify, send_from_directory
 
 app = Flask(__name__)
 
@@ -11,6 +11,11 @@ def home():
 @app.route("/games/ball/")
 def ball_game():
     return send_from_directory("games/ball", "index.html")
+
+
+@app.route("/health")
+def health():
+    return jsonify({"status": "healthy"})
 
 
 if __name__ == "__main__":
